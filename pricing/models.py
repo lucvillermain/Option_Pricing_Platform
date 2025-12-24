@@ -13,7 +13,7 @@ class ModelParamsBase:
 class MarketInputs:
     spot: float
     strike: float
-    maturity: float  # in years
+    maturity: float  
     dividend_yield: float = 0.0
     underlier: str = "EQUITY"
 
@@ -27,3 +27,17 @@ class MarketInputs:
     def is_call(self) -> bool:
         # could later allow puts
         return True
+
+@dataclass
+class MertonJumpParams(ModelParamsBase):
+    lambda_: float    # jump intensity
+    mu_j: float       # mean jump size (log)
+    sigma_j: float    # jump volatility
+
+
+# !!??? USE THE PositiveFloat descriptor !!
+    def __post_init__(self) -> None:
+        if self.lambda_ < 0:
+            raise ValueError("Jump intensity must be >= 0")
+
+            
